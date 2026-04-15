@@ -1,0 +1,243 @@
+.page-shell {
+  display: grid;
+  grid-template-columns: minmax(280px, 380px) minmax(0, 1fr);
+  gap: 24px;
+  width: min(1280px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 32px 0;
+  align-items: stretch;
+}
+
+.hero-panel,
+.map-panel {
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.hero-panel {
+  padding: 28px;
+  background:
+    radial-gradient(circle at top, rgba(20, 184, 166, 0.18), transparent 44%),
+    linear-gradient(180deg, rgba(248, 250, 252, 0.96), rgba(240, 253, 250, 0.92));
+  text-align: left;
+  overflow-y: auto;
+}
+
+.eyebrow {
+  margin-bottom: 8px;
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+h1 {
+  margin-bottom: 20px !important;
+  font-size: clamp(2rem, 4vw, 3rem) !important;
+}
+
+/* ── Controls ──────────────────────────────────── */
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.controls label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.label-text {
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.controls select,
+.controls input {
+  padding: 9px 12px;
+  border: 1px solid rgba(15, 118, 110, 0.22);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.8);
+  font: inherit;
+  font-size: 0.92rem;
+  color: var(--text-h);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.controls select:focus,
+.controls input:focus {
+  border-color: var(--accent);
+}
+
+.controls select:disabled,
+.controls input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-row {
+  margin-top: 4px;
+}
+
+.btn-primary,
+.btn-danger {
+  width: 100%;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 14px;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: #0d6d64;
+  transform: translateY(-1px);
+}
+
+.btn-danger {
+  background: #dc2626;
+  color: white;
+}
+
+.btn-danger:hover {
+  background: #b91c1c;
+  transform: translateY(-1px);
+}
+
+/* ── Telemetry ─────────────────────────────────── */
+
+.telemetry {
+  margin-top: 20px;
+  padding: 16px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(15, 118, 110, 0.16);
+}
+
+.progress-bar {
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(15, 118, 110, 0.12);
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 3px;
+  background: var(--accent);
+  transition: width 0.4s ease;
+}
+
+.telem-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.telem-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.telem-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.telem-value {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.telem-value.ts {
+  font-size: 0.82rem;
+}
+
+.telem-full {
+  grid-column: 1 / -1;
+}
+
+.status-running {
+  color: #16a34a;
+}
+
+.status-finished {
+  color: var(--accent);
+}
+
+/* ── Map ───────────────────────────────────────── */
+
+.map-panel {
+  min-height: 640px;
+  padding: 14px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.74), rgba(226, 232, 240, 0.42));
+}
+
+.map-frame {
+  height: 100%;
+  min-height: 612px;
+  width: 100%;
+  border-radius: 20px;
+}
+
+.leaflet-container {
+  font: inherit;
+}
+
+.vehicle-icon {
+  background: none !important;
+  border: none !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vehicle-img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  pointer-events: none;
+  will-change: transform;
+}
+
+@media (max-width: 900px) {
+  .page-shell {
+    grid-template-columns: 1fr;
+    width: min(100%, calc(100% - 24px));
+    padding: 20px 0 24px;
+  }
+
+  .hero-panel {
+    padding: 24px;
+  }
+
+  .map-panel {
+    min-height: 460px;
+  }
+
+  .map-frame {
+    min-height: 432px;
+  }
+}
